@@ -1,4 +1,19 @@
-vim.opt.clipboard = 'unnamedplus'         -- use system clipboard
+-- Mapleader
+vim.g.mapleader = " "
+
+vim.g.clipboard = {
+  name = "win32yank",
+  copy = {
+    ["+"] = "win32yank.exe -i",
+    ["*"] = "win32yank.exe -i",
+  },
+  paste = {
+    ["+"] = "win32yank.exe -o",
+    ["*"] = "win32yank.exe -o",
+  },
+  cache_enabled = 0,
+}
+
 vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
 vim.opt.mouse = 'a'                       -- allow mouse in nvim
 
@@ -18,6 +33,6 @@ vim.opt.showmode = false
 
 -- Searching
 vim.opt.incsearch = true                  -- incremental search
-vim.opt.hlsearch = false
+vim.opt.hlsearch = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true                  -- case sensitive if uppercase

@@ -14,7 +14,14 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
     
     -- colorscheme
-    { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+    {
+        "catppuccin/nvim",
+        name = "catppuccin",
+        priority = 1000,
+        opts = {
+            transparent_background = true;
+        }
+    },
 
     -- autocomplete (blink.cmp)
     {
